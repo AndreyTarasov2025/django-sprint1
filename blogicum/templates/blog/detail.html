@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+  {{ post.location }}. {{ post.date }}
+{% endblock %}
+
+{% block content %}
+  {% include 'blog/includes/post_card.html' with truncate=False %}
+  <a href="{% url 'blog:index' %}">Вернуться к ленте записей</a>
+{% endblock %}
