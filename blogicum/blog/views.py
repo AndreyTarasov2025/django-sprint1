@@ -1,5 +1,4 @@
 from django.http import Http404
-
 from django.shortcuts import render
 
 POSTS_BY_ID = {
@@ -49,14 +48,12 @@ posts = list(POSTS_BY_ID.values())
 
 
 def index(request):
-
-    posts_reversed = list(reversed(posts))
+    posts_reversed = reversed(posts)
     context = {'posts': posts_reversed}
     return render(request, 'blog/index.html', context)
 
 
 def post_detail(request, post_id):
-
     post = POSTS_BY_ID.get(post_id)
     if post is None:
         raise Http404(f"Post with id {post_id} does not exist")
@@ -65,13 +62,7 @@ def post_detail(request, post_id):
 
 
 def category_posts(request, category_slug):
-
-    filtered_posts = [
-        post for post in posts
-        if post['category'] == category_slug
-    ]
     context = {
         'category_slug': category_slug,
-        'posts': filtered_posts,
     }
     return render(request, 'blog/category.html', context)
